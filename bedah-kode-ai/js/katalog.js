@@ -4,77 +4,8 @@
  // ========================================================= 
   
  // 1. Data katalog: array yang berisi objek-objek produk 
- const katalog = [ 
-   { 
-     id: 1, 
-     nama: "Kain Motif Gigi Haruan", 
-     kategori: "kain", 
-     harga: 185000, 
-     gambar: "img/gigi-haruan.svg", 
-     deskripsi: "Kain katun 2 meter bermotif zig-zag menyerupai gigi ikan haruan.", 
-   }, 
-   { 
-     id: 2, 
-     nama: "Kain Motif Kambang Kacang", 
-     kategori: "kain", 
-     harga: 175000, 
-     gambar: "img/kambang-kacang.svg", 
-     deskripsi: "Motif bunga kacang yang melambangkan keakraban dan kerukunan.", 
-   }, 
-   { 
-     id: 3, 
-     nama: "Selendang Iris Pudak", 
-     kategori: "aksesoris", 
-     harga: 120000, 
-     gambar: "img/iris-pudak.svg", 
-     deskripsi: "Selendang ringan bermotif irisan daun pudak (pandan).", 
-   }, 
-   
-  {
-    id: 4,
-    nama: "Kemeja Sasirangan Motif Bayam Raja",
-    kategori: "pakaian",
-    harga: 250000,
-    gambar: "img/bayam-raja.svg",
-    deskripsi: "Kemeja pria berbahan katun dengan motif khas Bayam Raja.",
-  },
-  
-{
-  id: 5,
-  nama: "Kain Motif Kulat Karikit",
-  kategori: "kain",
-  harga: 190000,
-  gambar: "img/amparan-tatak.svg",
-  deskripsi: "Kain sasirangan dengan motif Kulat Karikit yang unik.",
-},
-{
-  id: 6,
-  nama: "Baju Sasirangan Wanita",
-  kategori: "pakaian",
-  harga: 275000,
-  gambar: "img/ketupat-kandangan.svg",
-  deskripsi: "Busana wanita berbahan kain sasirangan yang nyaman digunakan.",
-},
-{
-  id: 7,
-  nama: "Ikat Kepala Sasirangan",
-  kategori: "aksesoris",
-  harga: 65000,
-  gambar: "img/naga-balimbur.svg",
-  deskripsi: "Aksesoris ikat kepala dengan motif khas Sasirangan Banua.",
-},
-{
-  id: 8,
-  nama: "Tas Kain Sasirangan",
-  kategori: "aksesoris",
-  harga: 95000,
-  gambar: "img/ombak-sinapur-karang.svg",
-  deskripsi: "Tas kain sederhana dengan sentuhan motif Sasirangan khas Banjar.",
-},
-
-
- ]; 
-
+ let katalog = []; 
+ 
 // 2. Mengambil elemen HTML
 const daftarKatalog = document.querySelector("#daftar-katalog");
 const inputCari = document.querySelector("#cari");
@@ -180,6 +111,23 @@ tombolFilter.forEach((tombol) => {
 });
 
 
-// 6. Tampilkan semua produk ketika halaman pertama kali dibuka
-tampilkanKatalog(katalog);
+// 10. Memuat data katalog dari file JSON secara asinkron 
+ async function muatKatalog() { 
+   infoJumlah.textContent = "Memuat katalog..."; 
+  
+   try { 
+     const respons = await fetch("data/katalog.json"); 
+     if (!respons.ok) { 
+       throw new Error(`Gagal memuat katalog (HTTP ${respons.status})`); 
+     } 
+     katalog = await respons.json(); 
+     tampilkanKatalog(katalog); 
+   } catch (galat) { 
+     console.error(galat); 
+     infoJumlah.textContent = 
+       "Maaf, katalog gagal dimuat. Periksa koneksi Anda lalu muat ulang halaman."; 
+   } 
+ } 
+  
+ muatKatalog();
 
