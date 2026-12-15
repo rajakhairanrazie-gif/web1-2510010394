@@ -1,6 +1,6 @@
 # Log Penggunaan AI
 
-Nama: Raja Khairan Razie · NPM: 2510010394 · Kelas: ........
+Nama: Raja Khairan Razie · NPM: 2510010394 · Kelas: TI 3D Reg Pagi BJM
 
 | No | Tanggal | Modul | Alat AI | Prompt (ringkas) | Bagian yang dipakai | Yang saya ubah/tolak dan alasannya | Yang saya pelajari |
 |----|---------|-------|---------|------------------|---------------------|------------------------------------|--------------------|
