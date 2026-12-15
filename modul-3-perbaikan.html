@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- dibantu AI: Claude, lihat LOG-AI.md no. 4 -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bedah Kode AI - Modul 3</title>
+</head>
+<body>
+  <main>
+    <h1>Pencarian Produk &amp; Komentar</h1>
+
+    <label for="cari">Cari produk</label>
+    <input type="search" id="cari">
+    <div id="hasil" aria-live="polite"></div>
+
+    <h2>Tulis Komentar</h2>
+    <form id="form-komentar">
+      <p><label for="nama">Nama</label> <input type="text" id="nama"></p>
+      <p><label for="komentar">Komentar</label> <textarea id="komentar"></textarea></p>
+      <p id="pesan-error" role="alert"></p>
+      <button type="submit">Kirim</button>
+    </form>
+    <div id="daftar-komentar" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const produk = ["Kain Gigi Haruan", "Selendang Iris Pudak", "Kemeja Bayam Raja"];
+    const inputCari = document.querySelector("#cari");
+    const kotakHasil = document.querySelector("#hasil");
+
+    function tambahParagraf(wadah, teks) {
+      const p = document.createElement("p");
+      p.textContent = teks;
+      wadah.append(p);
+    }
+
+    inputCari.addEventListener("input", () => {
+      const kata = inputCari.value.trim().toLowerCase();
+      const cocok = produk.filter((nama) => nama.toLowerCase().includes(kata));
+      kotakHasil.replaceChildren();
+      cocok.forEach((nama) => tambahParagraf(kotakHasil, nama));
+      if (cocok.length === 0) {
+        tambahParagraf(kotakHasil, "Produk tidak ditemukan.");
+      }
+    });
+
+    const form = document.querySelector("#form-komentar");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nama = document.querySelector("#nama").value.trim();
+      const komentar = document.querySelector("#komentar").value.trim();
+      const pesanError = document.querySelector("#pesan-error");
+
+      if (nama === "" || komentar === "") {
+        pesanError.textContent = "Nama dan komentar wajib diisi.";
+        return;
+      }
+
+      pesanError.textContent = "";
+      tambahParagraf(document.querySelector("#daftar-komentar"), `${nama}: ${komentar}`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
